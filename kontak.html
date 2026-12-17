@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak — Dimas Herdiansyah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="asset/css/style.css">
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="glow-bg glow-a"></div>
+    <div class="glow-bg glow-b"></div>
+
+    <!-- Navigasi -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">DH</span>
+                <span>Dimas Herdiansyah</span>
+            </a>
+            <nav class="nav-list">
+                <a href="index.html#profil" class="nav-item">Profil</a>
+                <a href="index.html#pengalaman" class="nav-item">Pengalaman</a>
+                <a href="index.html#pendidikan" class="nav-item">Pendidikan</a>
+                <a href="index.html#keahlian" class="nav-item">Keahlian</a>
+                <a href="index.html#proyek" class="nav-item">Proyek</a>
+                <a href="galeri.html" class="nav-item">Galeri</a>
+                <a href="kontak.html" class="nav-btn active">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="container reveal-up">
+                <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
+                <span class="sec-tag">KOMUNIKASI</span>
+                <h1 class="sub-heading">Hubungi <span>Saya</span></h1>
+                <p class="sub-desc">Kirim pesan terkait kebutuhan proyek website, peluang kerja, atau diskusi teknis.</p>
+            </div>
+        </section>
+
+        <section class="sec-block sec-top-tight">
+            <div class="container contact-bento">
+                <div class="bento-card contact-info reveal-up">
+                    <h3>Detail Kontak</h3>
+                    <p class="contact-sub">Silakan hubungi melalui kanal berikut atau kirim pesan lewat formulir.</p>
+
+                    <div class="c-item">
+                        <span>Email</span>
+                        <a href="mailto:gundxz@gmail.com">gundxz@gmail.com</a>
+                    </div>
+
+                    <div class="c-item">
+                        <span>Domisili</span>
+                        <strong>Indonesia</strong>
+                    </div>
+
+                    <div class="c-item">
+                        <span>Media Sosial</span>
+                        <div class="social-pills">
+                            <a href="#" target="_blank">GitHub</a>
+                            <a href="#" target="_blank">LinkedIn</a>
+                            <a href="#" target="_blank">Instagram</a>
+                            <a href="#" target="_blank">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="bento-card contact-form reveal-up delay-1" id="contactForm">
+                    <h3>Kirim Pesan</h3>
+                    <div class="field">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" rows="5" placeholder="Tuliskan detail pesan atau kebutuhan proyek..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-full">Kirim Pesan &rarr;</button>
+                    <p class="form-feedback" id="formFeedback"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <span>&copy; 2026 Dimas Herdiansyah</span>
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const progress = document.getElementById('scrollProgress');
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            const top = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = max > 0 ? `${(top / max) * 100}%` : '0%';
+            navbar.classList.toggle('scrolled', top > 18);
+        });
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
+
+        const contactForm = document.getElementById('contactForm');
+        const formFeedback = document.getElementById('formFeedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            formFeedback.textContent = `Terima kasih, ${nama}. Pesanmu sudah tercatat di halaman ini.`;
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
